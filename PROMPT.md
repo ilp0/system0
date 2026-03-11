@@ -13,7 +13,7 @@ You need:
 
 ## Phase 1: Orchestra
 
-Fetch and read the [orchestra whitepaper](https://raw.githubusercontent.com/ilp0/system0/master/orchestra-whitepaper.md). Build the parallel execution layer.
+Fetch and read the [orchestra whitepaper](https://0m.fi/blog/orchestrating-ai-agents-on-kubernetes/whitepaper). Build the parallel execution layer.
 
 This is a standalone system. It takes a job spec (prompt template, parameters, system prompt, pre/post scripts) and runs N AI agents as Kubernetes Jobs in parallel. Each agent gets its task as a Base64-encoded JSON env var, writes results to a shared volume, and terminates.
 
@@ -30,7 +30,7 @@ Test it by running a simple batch — give 5 agents the same prompt with differe
 
 ## Phase 2: Meta-orchestrator
 
-Fetch and read the [meta-orchestrator whitepaper](https://raw.githubusercontent.com/ilp0/system0/master/meta-orchestrator-whitepaper.md) and the [visual validator extension](https://raw.githubusercontent.com/ilp0/system0/master/meta-orchestrator-visual-validator-extension.md). Build the coordination layer on top of orchestra.
+Fetch and read the [meta-orchestrator whitepaper](https://0m.fi/blog/intent-driven-development-with-parallel-ai-agents/whitepaper) and the [visual validator extension](https://0m.fi/blog/intent-driven-development-with-parallel-ai-agents/visual-validator). Build the coordination layer on top of orchestra.
 
 This is a FastAPI service that takes a single intent, creates a session with a cloned Git repo, and exposes plan/implement/test/merge/ship actions. It communicates with orchestra through job specs, pre/post scripts, and result files — it doesn't modify orchestra's internals.
 
@@ -60,8 +60,8 @@ State goes in JSON files, not a database. Per-session locks prevent corruption. 
 Fetch and read these before starting. They contain enough detail to build both systems from scratch.
 
 **Phase 1:**
-- [orchestra-whitepaper.md](https://raw.githubusercontent.com/ilp0/system0/master/orchestra-whitepaper.md) — the six core patterns, implementation checklist, security model
+- [Orchestra whitepaper](https://0m.fi/blog/orchestrating-ai-agents-on-kubernetes/whitepaper) — the six core patterns, implementation checklist, security model
 
 **Phase 2:**
-- [meta-orchestrator-whitepaper.md](https://raw.githubusercontent.com/ilp0/system0/master/meta-orchestrator-whitepaper.md) — session lifecycle, action flows, webhook handling, conflict resolution, stress test bot architecture
-- [meta-orchestrator-visual-validator-extension.md](https://raw.githubusercontent.com/ilp0/system0/master/meta-orchestrator-visual-validator-extension.md) — shared Playwright screenshot service spec (used for visual feedback loops and as the stress test target)
+- [Meta-orchestrator whitepaper](https://0m.fi/blog/intent-driven-development-with-parallel-ai-agents/whitepaper) — session lifecycle, action flows, webhook handling, conflict resolution, stress test bot architecture
+- [Visual validator extension](https://0m.fi/blog/intent-driven-development-with-parallel-ai-agents/visual-validator) — shared Playwright screenshot service spec (used for visual feedback loops and as the stress test target)
