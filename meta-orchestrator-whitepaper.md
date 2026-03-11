@@ -628,7 +628,7 @@ Build the operational layer.
 
 # 16. Self-Validation: The Stress Test Bot and Supervisor
 
-The meta-orchestrator should be validated by using itself to build real software. The visual validator service (described in `visual-validator.md`, shipped alongside this whitepaper) serves as the canonical stress test target — the meta-orchestrator should be able to plan, implement, test, and merge the visual validator from its specification using its own workflows.
+The meta-orchestrator should be validated by using itself to build real software. The visual validator service (described in `meta-orchestrator-visual-validator-extension.md`, shipped alongside this whitepaper) serves as the canonical stress test target — the meta-orchestrator should be able to plan, implement, test, and merge the visual validator from its specification using its own workflows.
 
 ## 16.1 The Stress Test Bot
 
